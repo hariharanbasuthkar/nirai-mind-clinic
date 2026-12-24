@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}Patient Management Software{% endblock %}</title><link rel="stylesheet" href="/static/app.css">{% if s %}<meta name="csrf" content="{{ s.csrf }}"><meta name="idle" content="{{ idle }}">{% endif %}<script src="/static/app.js" defer></script></head>
+<body class="{% block cls %}{% endblock %}">{% if practice %}<p class="practice noprint">Practice version. Use made-up patients only.</p>{% endif %}
+{% if s %}<header class="noprint"><a class="logo" href="/">Patient Management Software</a><nav><a href="/">Today</a><a href="/patients">Patients</a><a href="/settings">Settings</a></nav><form method="post" action="/lock"><input type="hidden" name="csrf" value="{{ s.csrf }}"><button class="btn quiet">Lock</button></form></header>
+{% if backup_note %}<p class="alert high noprint">{{ backup_note }} <a href="/settings">Check backups</a></p>{% endif %}{% endif %}
+<main>{% block main %}{% endblock %}</main></body></html>

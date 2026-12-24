@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block cls %}door{% endblock %}{% block main %}
+<section class="card"><p class="logo">Patient Management Software</p>
+{% if page == 'login' %}<h1>Unlock</h1>{% elif page == 'setup' %}<h1>Choose a password</h1><p>This password encrypts the records on this computer. Nobody can look it up or reset it for you.</p>{% else %}<h1>Use your recovery code</h1><p>Enter the code you printed at setup, then choose a new password.</p>{% endif %}
+{% if err %}<p class="alert high" role="alert">{{ err }}</p>{% endif %}
+<form method="post">{% if page == 'login' %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+{% if page == 'recover' %}<label>Recovery code<input name="code" autocomplete="off" required autofocus></label>{% endif %}
+<label>{{ 'Password' if page == 'login' else 'New password' }}<input type="password" name="pw" required {{ 'autofocus' if page != 'recover' }} autocomplete="{{ 'current-password' if page == 'login' else 'new-password' }}"></label>
+{% if page != 'login' %}<label>Same password again<input type="password" name="pw2" required autocomplete="new-password"></label>{% endif %}
+{% if page == 'setup' and practice %}<label class="tick"><input type="checkbox" name="sample" checked> Add three made-up patients</label>{% endif %}
+<button class="btn">{{ {'login':'Unlock','setup':'Set up','recover':'Set new password'}[page] }}</button></form>
+{% if page == 'login' %}<a href="/recover">Forgot your password?</a>{% elif page == 'recover' %}<a href="/login">Back to unlock</a>{% endif %}</section>{% endblock %}

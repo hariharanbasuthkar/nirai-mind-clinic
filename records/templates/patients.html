@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% import '_bits.html' as b %}{% block title %}Patients{% endblock %}{% block main %}<div class="head"><h1>Patients</h1><a class="btn" href="/new">Add patient</a></div>
+<label class="find">Find by name or phone<input type="search" data-find autofocus></label>
+<ul class="rows" id="list">{% for p in rows %}<li data-t="{{ p.name|lower }} {{ (p.phone or '')|replace(' ','') }}"><a href="/patient/{{ p.id }}">{{ p.name }}</a>{{ b.flag(risks.get(p.id)) }}<span class="soft">{% if p.dob|age is not none %}{{ p.dob|age }} years{% endif %}</span><span class="soft">{{ p.phone }}</span></li>{% else %}<li>No patients yet.</li>{% endfor %}</ul><p id="none" hidden>No patient matches that.</p>{% endblock %}
