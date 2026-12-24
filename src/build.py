@@ -1,13 +1,14 @@
 """Builds the site. Put the clinic's details in src/site.json, then run:  python src/build.py
 Anything left empty shows as a yellow placeholder, and search engines are told not to list the site yet."""
 import json, re, html, math, pathlib
+import more
 SRC = pathlib.Path(__file__).resolve().parent; OUT = SRC.parent
 SITE = json.loads((SRC/'site.json').read_text(encoding='utf-8'))
 E = html.escape
 def ph(k, label): return f'<span class="ph" data-f="{k}">{label}</span>'
 
-NAV = [('conditions.html','What we help with'),('first-visit.html','First visit'),('doctor.html','The doctor'),('fees.html','Visits and fees'),('contact.html','Find us')]
-MORE = [('faq.html','Questions'),('urgent.html','Urgent help'),('privacy.html','Privacy')]
+NAV = [('conditions.html','What we help with'),('first-visit.html','First visit'),('doctor.html','The doctor'),('fees.html','Visits and fees'),('guides.html','Guides'),('contact.html','Find us')]
+MORE = [('treatments.html','How treatment works'),('video-visits.html','Video visits'),('faq.html','Questions'),('urgent.html','Urgent help'),('privacy.html','Privacy')]
 BOOK = '<a class="btn" href="book.html">Book a visit</a>'
 
 # ------------------------------------------------------------- one-line drawings
@@ -97,8 +98,9 @@ def cond(c):
     b=top(c['h'],c['p'],c['id'],'<p class="crumb"><a href="conditions.html">What we help with</a></p>',f'<div class="acts">{BOOK}</div>')
     b+=band(f'<div class="half"><div><h2>{c.get("signs_h","What it can feel like")}</h2>{ul(c["signs"],"signs")}<p class="note">You don’t need to tick every line to ask for help. This page is general information, not a diagnosis.</p></div>'
             f'<aside class="soon"><h2>Get help sooner if</h2>{ul(c["soon"],"")}{"<p>"+c["extra"]+"</p><br>" if c["extra"] else ""}{URGENT}</aside></div>')
-    b+=band(f'<h2>{c.get("treat_h","What treatment can involve")}</h2>{rows(c["treat"])}<p class="note">Please don’t stop or change a prescribed medicine without speaking to a doctor.</p>','ways')
+    b+=band(f'<h2>{c.get("treat_h","What treatment can involve")}</h2>{rows(c["treat"])}<p class="note">Please don’t stop or change a prescribed medicine without speaking to a doctor. <a href="treatments.html">How treatment works</a></p>','ways')
     b+=band(f'<div class="half"><div><h2>Before you come in, people ask</h2>{qa(c["faq"])}</div><div><h2>{c.get("now_h","What you can try today")}</h2>{ul(c["now"])}</div></div>')
+    if more.for_condition(c['id']): b+=band('<h2>Guides that may help</h2>'+more.for_condition(c['id']),'ways')
     b+=nxt()
     b+=band('<h2 style="margin-bottom:36px">You might also want to read</h2><div class="cards">'+''.join(card(o) for o in rel)+'</div>')
     return b
@@ -162,6 +164,7 @@ page('privacy.html','Privacy','How the Nirai Mind Clinic website handles persona
  '<h2>WhatsApp and email</h2><p>These are run by other companies. Use them to arrange visits, not to share medical details.</p>'
  '<h2>Your choices</h2><p>You can ask what we hold about you, and ask us to correct or delete it, although some records must be kept by law. Contact: '+ph('email','Clinic email')+'</p></div></div></section>\n')
 page('thanks.html','Request sent','Your booking request has been sent.',top('Your request has been sent.','This isn’t a confirmed appointment yet. The clinic will contact you to agree a time. If you’re in danger, call 112.',None,'','<div class="acts"><a class="btn" href="index.html">Back to the homepage</a></div>'))
+more.add(globals())
 page('404.html','Page not found','This page could not be found.',top('This page has wandered off.','The link may be old, or mistyped. Let’s find you a better one.',None,'','<div class="acts"><a class="btn" href="index.html">Go to the homepage</a><a href="conditions.html">What we help with</a></div>'))
 
 # ------------------------------------------------------------- write
@@ -211,8 +214,8 @@ def shell(f,title,desc,body):
 <footer><div class="in">
   <div><p class="logo">{E(SITE["clinic"])}</p><p>{E(SITE["name"])}, psychiatrist</p><address>{ph("address","Clinic address")}<br>{ph("phone","Clinic phone number")}</address></div>
   {ft("What we help with",[(c["id"]+".html",c["nav"]) for c in C])}
-  {ft("Your visit",[*NAV[1:],("book.html","Book a visit")])}
-  {ft("More",MORE)}
+  {ft("Your visit",[*[n for n in NAV[1:] if n[0]!='guides.html'],('video-visits.html','Video visits'),("book.html","Book a visit")])}
+  {ft("More",[MORE[0],("guides.html","Guides"),*MORE[2:]])}
   {'<p class="draft">Draft site. Text highlighted in yellow is waiting for the clinic’s real details.</p>' if draft else ''}
 </div></footer>
 <div class="bar"><a href="{tel}">Call</a><a href="{wa}">WhatsApp</a>{BOOK}</div>
