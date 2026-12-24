@@ -18,6 +18,6 @@ Empty values show as yellow placeholders. Edit page text in `src/build.py` and t
 ## Before going live
 
 - Fill in the details and add real photos
-- Connect the booking form: it does not send or save anything yet
+- Booking requests are stored in Netlify under Forms > booking. Add an email notification there so the clinic hears about them, and delete old requests
 - Have the psychiatrist review all medical wording, and a legal adviser review the privacy page
 - Pages carry a `noindex` tag until phone, address, registration and qualifications are filled in

@@ -156,11 +156,12 @@ page('privacy.html','Privacy','How the Nirai Mind Clinic website handles persona
  top('Your privacy.','What this website collects, and what it doesn’t.')
  +'<section class="band"><div class="in"><div class="prose"><p><b>Draft.</b> The clinic and a legal adviser need to review this page before the site goes live. Last updated: '+ph('policyDate','Date')+'</p>'
  '<h2>What we ask for</h2><p>The booking form asks who the visit is for, how and when you’d like to meet, and your name and phone number. It doesn’t ask why you’re coming, and we’d rather you didn’t tell us there.</p>'
- '<h2>How we use it</h2><p>Only to arrange your visit. How long booking requests are kept: '+ph('retention','Period to confirm')+'</p>'
+ '<h2>How we use it</h2><p>Only to arrange your visit. Requests are sent through and stored by Netlify, the company that hosts this site, which may keep data outside India. The clinic reads them there or by email. How long booking requests are kept: '+ph('retention','Period to confirm')+'</p>'
  '<h2>Visiting this site</h2><p>This site doesn’t set advertising or analytics cookies. It loads its fonts from Google and its 3D graphics software from jsDelivr, so those companies receive your IP address and basic browser details.</p>'
  '<h2>Medical records</h2><p>What you share in a visit is part of your medical record, not this website. It’s confidential, with narrow exceptions such as a serious safety risk or a legal requirement.</p>'
  '<h2>WhatsApp and email</h2><p>These are run by other companies. Use them to arrange visits, not to share medical details.</p>'
  '<h2>Your choices</h2><p>You can ask what we hold about you, and ask us to correct or delete it, although some records must be kept by law. Contact: '+ph('email','Clinic email')+'</p></div></div></section>\n')
+page('thanks.html','Request sent','Your booking request has been sent.',top('Your request has been sent.','This isn’t a confirmed appointment yet. The clinic will contact you to agree a time. If you’re in danger, call 112.',None,'','<div class="acts"><a class="btn" href="index.html">Back to the homepage</a></div>'))
 page('404.html','Page not found','This page could not be found.',top('This page has wandered off.','The link may be old, or mistyped. Let’s find you a better one.',None,'','<div class="acts"><a class="btn" href="index.html">Go to the homepage</a><a href="conditions.html">What we help with</a></div>'))
 
 # ------------------------------------------------------------- write
@@ -174,7 +175,7 @@ def shell(f,title,desc,body):
     links=''.join(f'<a href="{h}"{cur(h)}>{t}</a>' for h,t in NAV)
     full=f'{SITE["name"]}, psychiatrist in {SITE["city"]} | {SITE["clinic"]}' if f=='index.html' else f'{title} | {SITE["clinic"]}'
     draft=not all(SITE[k] for k in ('phone','address','reg','quals')); head=''
-    if draft or f=='404.html': head+='<meta name="robots" content="noindex">\n'
+    if draft or f in ('404.html','thanks.html'): head+='<meta name="robots" content="noindex">\n'
     if SITE['url']: head+=f'<link rel="canonical" href="{SITE["url"].rstrip("/")}/{"" if f=="index.html" else f}">\n'
     if f=='index.html':
         ld={'@context':'https://schema.org','@type':'MedicalClinic','name':SITE['clinic'],'medicalSpecialty':'Psychiatric','address':{'@type':'PostalAddress','addressLocality':SITE['city'],'addressCountry':'IN'},'employee':{'@type':'Person','name':SITE['name'],'jobTitle':'Psychiatrist'}}
@@ -222,6 +223,6 @@ def shell(f,title,desc,body):
 for f,(t,d,b) in pages.items(): (OUT/f).write_text(shell(f,t,d,b),encoding='utf-8',newline='\n')
 if SITE['url']:
     u=SITE['url'].rstrip('/')
-    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{u}/{"" if f=="index.html" else f}</loc></url>' for f in pages if f!='404.html')+'</urlset>\n',encoding='utf-8')
+    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{u}/{"" if f=="index.html" else f}</loc></url>' for f in pages if f not in ('404.html','thanks.html'))+'</urlset>\n',encoding='utf-8')
 missing=[k for k,v in SITE.items() if not v]
 print(f'{len(pages)} pages built. Still empty in site.json: {", ".join(missing) or "nothing"}')

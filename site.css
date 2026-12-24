@@ -232,3 +232,5 @@ footer .links a{padding:3px 0}
 .scroll{overflow-x:auto}
 footer .in{align-items:flex-start;gap:36px 72px}footer address{margin-top:14px}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}.stack th,.stack td{display:block;border:0;padding:4px 0}.stack th{font-size:20px}.stack td::before{display:inline-block;width:8em;color:var(--soft)}.stack td:nth-child(2)::before{content:"Length"}.stack td:nth-child(3)::before{content:"At the clinic"}.stack td:nth-child(4)::before{content:"By video"}}
+.err:empty{display:none}
+#send:disabled{opacity:.7;cursor:progress}

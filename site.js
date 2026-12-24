@@ -32,18 +32,23 @@ tabs.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.
 show(0);
 }
 if($('#form')){
-
-const opts={who:['Me','A family member','My child'],how:['At the clinic','By video','Either'],when:['Morning','Afternoon','Evening','Any time']};
-for(const k in opts)$('#'+k).innerHTML=opts[k].map((o,i)=>`<label><input type="radio" name="${k}" value="${o}"${i?'':' checked'}><span>${o}</span></label>`).join('');
-$('#form').onsubmit=e=>{e.preventDefault();
-  const nm=$('#nm'),ph=$('#ph'),n=ph.value.replace(/\D/g,'').length;
-  const chk=(el,ok,msg)=>{el.setAttribute('aria-invalid',!ok);$('#'+el.id+'E').textContent=ok?'':msg;return ok};
+const form=$('#form'),nm=$('#nm'),ph=$('#ph'),send=$('#send');form.noValidate=true;
+const chk=(el,ok,msg)=>{el.setAttribute('aria-invalid',!ok);$('#'+el.id+'E').textContent=ok?'':msg;return ok};
+form.onsubmit=async e=>{e.preventDefault();if(send.disabled)return;
+  const n=ph.value.replace(/\D/g,'').length;
   const a=chk(nm,nm.value.trim(),'Please add a name.'),b=chk(ph,n>=10&&n<=15,'Please add a phone number with at least 10 digits.');
   if(!a||!b)return (a?ph:nm).focus();
-  const v=k=>$(`[name=${k}]:checked`).value;
-  $('#sum').textContent=`${nm.value.trim()}, ${ph.value.trim()}. Visit for: ${v('who').toLowerCase()}. Meeting: ${v('how').toLowerCase()}. Best time: ${v('when').toLowerCase()}.`;
-  $('#form').hidden=true;$('#done').hidden=false;$('#done').focus()};
-$('#again').onclick=()=>{$('#done').hidden=true;$('#form').hidden=false;$('#nm').focus()};
+  const data=new URLSearchParams(new FormData(form));data.set('form-name','booking');
+  $('#sendE').textContent='';send.disabled=true;send.textContent='Sending…';
+  try{
+    const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data,signal:AbortSignal.timeout(20000)});
+    if(!r.ok)throw Error(r.status);
+    const v=k=>data.get(k).toLowerCase();
+    $('#sum').textContent=`${nm.value.trim()}, ${ph.value.trim()}. Visit for: ${v('who')}. Meeting: ${v('how')}. Best time: ${v('when')}.`;
+    form.hidden=true;form.reset();$('#done').hidden=false;$('#done').focus();
+  }catch{$('#sendE').textContent='We couldn’t confirm that your request was sent. Your answers are still here, so please try again, or contact the clinic directly.'}
+  finally{send.disabled=false;send.textContent='Request this visit'}};
+$('#again').onclick=()=>{$('#done').hidden=true;form.hidden=false;nm.focus()};
 }
 }
 // close the menu on Escape or an outside click

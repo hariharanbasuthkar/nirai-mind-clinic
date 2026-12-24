@@ -23,18 +23,21 @@
 </div></header>
 <main id="main">
 <section class="top"><div id="person" data-scene="book" aria-hidden="true"></div><div class="in"><div class="txt"><h1>Ask for a time.</h1><p>It takes about a minute. Please leave out medical details; those are for the visit.</p></div></div></section>
-<section class="band book" id="book"><div class="in"><div><h2>What happens next</h2><ol class="plainl"><li>The clinic contacts you to agree a time.</li><li>You get the address or video link, and the fee.</li><li>You come as you are.</li></ol><div class="direct" id="direct"><p><b>Prefer to call?</b><br><span class="ph" data-f="phone">Clinic phone number</span></p><p><b>WhatsApp</b><br><span class="ph" data-f="whatsapp">WhatsApp number</span></p><p><b>Hours</b><br><span class="ph" data-f="hours">Days and times</span></p></div></div><div><form id="form" novalidate>
-      <fieldset><legend>Who is it for?</legend><div class="opts" id="who"></div></fieldset>
-      <fieldset><legend>How would you like to meet?</legend><div class="opts" id="how"></div></fieldset>
-      <fieldset><legend>When suits you best?</legend><div class="opts" id="when"></div></fieldset>
+<section class="band book" id="book"><div class="in"><div><h2>What happens next</h2><ol class="plainl"><li>The clinic contacts you to agree a time.</li><li>You get the address or video link, and the fee.</li><li>You come as you are.</li></ol><div class="direct" id="direct"><p><b>Prefer to call?</b><br><span class="ph" data-f="phone">Clinic phone number</span></p><p><b>WhatsApp</b><br><span class="ph" data-f="whatsapp">WhatsApp number</span></p><p><b>Hours</b><br><span class="ph" data-f="hours">Days and times</span></p></div></div><div><form id="form" name="booking" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="website">
+      <input type="hidden" name="form-name" value="booking">
+      <p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+      <fieldset><legend>Who is it for?</legend><div class="opts" id="who"><label><input type="radio" name="who" value="Me" checked><span>Me</span></label><label><input type="radio" name="who" value="A family member"><span>A family member</span></label><label><input type="radio" name="who" value="My child"><span>My child</span></label></div></fieldset>
+      <fieldset><legend>How would you like to meet?</legend><div class="opts" id="how"><label><input type="radio" name="how" value="At the clinic" checked><span>At the clinic</span></label><label><input type="radio" name="how" value="By video"><span>By video</span></label><label><input type="radio" name="how" value="Either"><span>Either</span></label></div></fieldset>
+      <fieldset><legend>When suits you best?</legend><div class="opts" id="when"><label><input type="radio" name="when" value="Morning" checked><span>Morning</span></label><label><input type="radio" name="when" value="Afternoon"><span>Afternoon</span></label><label><input type="radio" name="when" value="Evening"><span>Evening</span></label><label><input type="radio" name="when" value="Any time"><span>Any time</span></label></div></fieldset>
       <div class="pair">
-        <div><label class="f" for="nm">Your name</label><input id="nm" type="text" autocomplete="name" aria-describedby="nmE"><div class="err" id="nmE"></div></div>
-        <div><label class="f" for="ph">Phone number</label><input id="ph" type="tel" autocomplete="tel" aria-describedby="phE"><div class="err" id="phE"></div></div>
+        <div><label class="f" for="nm">Your name</label><input id="nm" name="name" type="text" required maxlength="100" autocomplete="name" aria-describedby="nmE"><div class="err" id="nmE"></div></div>
+        <div><label class="f" for="ph">Phone number</label><input id="ph" name="phone" type="tel" required maxlength="25" autocomplete="tel" aria-describedby="phE"><div class="err" id="phE"></div></div>
       </div>
-      <button class="btn" type="submit">Request this visit</button>
-      <small>This form isn’t for emergencies. If you’re in danger, call 112.</small>
+      <p class="err" id="sendE" role="alert"></p>
+      <button class="btn" type="submit" id="send">Request this visit</button>
+      <small>This form isn’t for emergencies. If you’re in danger, call 112. <a href="privacy.html">How we use your details</a></small>
     </form>
-    <div id="done" tabindex="-1" hidden><h3>Here’s what the clinic would receive</h3><p id="sum"></p><p><b>This is a preview, so nothing was sent or saved.</b> The form still needs connecting to the clinic’s booking system.</p><button class="btn" type="button" id="again">Change my answers</button></div></div></div></section>
+    <div id="done" tabindex="-1" hidden><h3>Your request has been sent</h3><p id="sum"></p><p>This isn’t a confirmed appointment yet. The clinic will contact you to agree a time.</p><button class="btn" type="button" id="again">Ask for another visit</button></div></div></div></section>
 </main>
 <footer><div class="in">
   <div><p class="logo">Nirai Mind Clinic</p><p>Dr Anugraha, psychiatrist</p><address><span class="ph" data-f="address">Clinic address</span><br><span class="ph" data-f="phone">Clinic phone number</span></address></div>
