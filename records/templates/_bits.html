@@ -1,3 +1,0 @@
-{% macro token(s) %}<input type="hidden" name="csrf" value="{{ s.csrf }}">{% endmacro %}
-{% macro flag(r) %}{% if r %}<span class="tag {{ r.level }}">{{ {'high':'High risk','review':'Risk review needed','medium':'Medium risk'}[r.level] }}</span>{% endif %}{% endmacro %}
-{% macro show(e, FORMS, SCALES, skip=[]) %}{% if e.kind == 'score' %}<dl>{% for q in SCALES[e.tool][0] %}<div><dt>{{ q }}</dt><dd>{{ e['items'][loop.index0] }}</dd></div>{% endfor %}</dl>{% else %}<dl>{% for f in FORMS[e.kind][1] if f[0] != '#' and f[0] not in skip and e.get(f[0]) %}<div><dt>{{ f[1]|replace('*','') }}</dt><dd>{{ e[f[0]]|nice if f[2]=='date' else e[f[0]] }}</dd></div>{% endfor %}</dl>{% endif %}{% endmacro %}
