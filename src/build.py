@@ -158,7 +158,7 @@ page('privacy.html','Privacy','How the Nirai Mind Clinic website handles persona
  top('Your privacy.','What this website collects, and what it doesn’t.')
  +'<section class="band"><div class="in"><div class="prose"><p><b>Draft.</b> The clinic and a legal adviser need to review this page before the site goes live. Last updated: '+ph('policyDate','Date')+'</p>'
  '<h2>What we ask for</h2><p>The booking form asks who the visit is for, how and when you’d like to meet, and your name and phone number. It doesn’t ask why you’re coming, and we’d rather you didn’t tell us there.</p>'
- '<h2>How we use it</h2><p>Only to arrange your visit. Requests are sent through and stored by Netlify, the company that hosts this site, which may keep data outside India. The clinic reads them there or by email. How long booking requests are kept: '+ph('retention','Period to confirm')+'</p>'
+ '<h2>How we use it</h2><p>Only to arrange your visit. Requests pass through Vercel, the company that hosts this site, and are emailed to the clinic by Resend. Both may handle or keep data outside India. The clinic reads them by email. How long booking requests are kept: '+ph('retention','Period to confirm')+'</p>'
  '<h2>Visiting this site</h2><p>This site doesn’t set advertising or analytics cookies. It loads its fonts from Google and its 3D graphics software from jsDelivr, so those companies receive your IP address and basic browser details.</p>'
  '<h2>Medical records</h2><p>What you share in a visit is part of your medical record, not this website. It’s confidential, with narrow exceptions such as a serious safety risk or a legal requirement.</p>'
  '<h2>WhatsApp and email</h2><p>These are run by other companies. Use them to arrange visits, not to share medical details.</p>'

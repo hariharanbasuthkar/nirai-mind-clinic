@@ -38,10 +38,10 @@ form.onsubmit=async e=>{e.preventDefault();if(send.disabled)return;
   const n=ph.value.replace(/\D/g,'').length;
   const a=chk(nm,nm.value.trim(),'Please add a name.'),b=chk(ph,n>=10&&n<=15,'Please add a phone number with at least 10 digits.');
   if(!a||!b)return (a?ph:nm).focus();
-  const data=new URLSearchParams(new FormData(form));data.set('form-name','booking');
+  const data=new URLSearchParams(new FormData(form));
   $('#sendE').textContent='';send.disabled=true;send.textContent='Sending…';
   try{
-    const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data,signal:AbortSignal.timeout(20000)});
+    const r=await fetch('/api/book',{method:'POST',headers:{'X-Requested-With':'fetch','Content-Type':'application/x-www-form-urlencoded'},body:data,signal:AbortSignal.timeout(20000)});
     if(!r.ok)throw Error(r.status);
     const v=k=>data.get(k).toLowerCase();
     $('#sum').textContent=`${nm.value.trim()}, ${ph.value.trim()}. Visit for: ${v('who')}. Meeting: ${v('how')}. Best time: ${v('when')}.`;
